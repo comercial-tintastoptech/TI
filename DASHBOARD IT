@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Orçamental TI 2025-2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 25px 30px;
+            position: relative;
+            border-bottom: 4px solid #fbbf24;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .exchange-rate {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .exchange-rate label {
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .exchange-rate input {
+            width: 100px;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e40af;
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #1e40af;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn-success {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+        }
+
+        .budget-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 25px 30px;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .summary-card.total {
+            border-left-color: #10b981;
+            background: linear-gradient(to right, #f0fdf4, white);
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .summary-value.usd {
+            color: #1e40af;
+        }
+
+        .summary-value.kz {
+            color: #059669;
+        }
+
+        .summary-subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #f1f5f9;
+        }
+
+        th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 700;
+            color: #475569;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td {
+            padding: 16px 12px;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .currency {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        .currency.usd {
+            color: #1e40af;
+        }
+
+        .currency.kz {
+            color: #059669;
+        }
+
+        .periodicity {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .periodicity.annual {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .periodicity.monthly {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            background-color: #f1f5f9;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .action-btn.edit:hover {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-btn.delete:hover {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .footer {
+            padding: 20px 30px;
+            background-color: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Modal para adicionar gastos */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            color: #1e293b;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #94a3b8;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background-color: #f1f5f9;
+            color: #64748b;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #475569;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-group label i {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-row {
+            grid-column: 1 / -1;
+        }
+
+        .currency-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .currency-option {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .currency-option:hover {
+            border-color: #94a3b8;
+        }
+
+        .currency-option.selected {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+
+        .currency-option input {
+            margin: 0;
+        }
+
+        .currency-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .currency-flag {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .currency-flag.usd {
+            background-color: #1e40af;
+            color: white;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .currency-flag.kz {
+            background-color: #059669;
+            color: white;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .conversion-info {
+            padding: 10px;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .conversion-info.show {
+            display: block;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 8px;
+            }
+            
+            .header, .controls-bar, .budget-summary, .table-container, .footer {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .action-buttons {
+                justify-content: center;
+            }
+            
+            .summary-value {
+                font-size: 24px;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+            }
+            
+            .currency-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-chart-line"></i> MAPA ORÇAMENTAL - DEPARTAMENTO DE TI (2025-2026)</h1>
+            <p>Plano de gastos fixos para aprovação da direção</p>
+        </div>
+        
+        <div class="controls-bar">
+            <div class="exchange-rate">
+                <label for="exchange-rate-input"><i class="fas fa-exchange-alt"></i> Taxa USD → Kz:</label>
+                <input type="number" id="exchange-rate-input" value="917" min="1" step="0.01">
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="print-btn">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+                <button class="btn btn-primary" id="add-expense-btn">
+                    <i class="fas fa-plus-circle"></i> Adicionar Gasto
+                </button>
+            </div>
+        </div>
+        
+        <div class="budget-summary">
+            <div class="summary-card">
+                <h3>Total Orçamento Anual (USD)</h3>
+                <div class="summary-value usd" id="total-budget-usd">$ 0.00</div>
+                <div class="summary-subtitle">Valor total para 2025-2026</div>
+            </div>
+            
+            <div class="summary-card">
+                <h3>Total Orçamento Anual (Kz)</h3>
+                <div class="summary-value kz" id="total-budget-kz">0,00 Kz</div>
+                <div class="summary-subtitle">Convertido pela taxa atual</div>
+            </div>
+            
+            <div class="summary-card total">
+                <h3>Total por Categoria</h3>
+                <div class="summary-value" id="total-categories">0 categorias</div>
+                <div class="summary-subtitle">Distribuição de investimento</div>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="budget-table">
+                <thead>
+                    <tr>
+                        <th>Categoria</th>
+                        <th>Serviço</th>
+                        <th>Fornecedor</th>
+                        <th>Quantidade</th>
+                        <th>Preço Unitário</th>
+                        <th>Total USD</th>
+                        <th>Total Kz</th>
+                        <th>Periodicidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Dados serão carregados via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-info-circle"></i> Documento para aprovação da Direção - Departamento de Tecnologia da Informação</p>
+        </div>
+    </div>
+    
+    <!-- Modal para adicionar/editar gastos -->
+    <div class="modal-overlay" id="expense-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Adicionar Novo Gasto</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="expense-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="category">Categoria <i class="fas fa-tag"></i></label>
+                            <select id="category" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="Licenças de Software">Licenças de Software</option>
+                                <option value="Suporte Remoto">Suporte Remoto</option>
+                                <option value="Software de Produtividade">Software de Produtividade</option>
+                                <option value="Backup">Backup</option>
+                                <option value="Segurança Cibernética">Segurança Cibernética</option>
+                                <option value="Domínio | Hospedagem | Suporte">Domínio | Hospedagem | Suporte</option>
+                                <option value="Internet Corporativa">Internet Corporativa</option>
+                                <option value="Comunicação e Colaboração">Comunicação e Colaboração</option>
+                                <option value="Email Corporativo">Email Corporativo</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Consultoria">Consultoria</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Serviço <i class="fas fa-cogs"></i></label>
+                            <input type="text" id="service" required placeholder="Ex: Microsoft 365 E3">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="provider">Fornecedor <i class="fas fa-building"></i></label>
+                            <input type="text" id="provider" required placeholder="Ex: Microsoft">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quantity">Quantidade <i class="fas fa-hashtag"></i></label>
+                            <input type="number" id="quantity" min="1" value="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="periodicity">Periodicidade <i class="fas fa-calendar-alt"></i></label>
+                            <select id="periodicity" required>
+                                <option value="Anual">Anual</option>
+                                <option value="Mensal">Mensal</option>
+                                <option value="Trimestral">Trimestral</option>
+                                <option value="Semestral">Semestral</option>
+                                <option value="Único">Único</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label>Preço Unitário <i class="fas fa-money-bill-wave"></i></label>
+                            <div class="currency-options">
+                                <div class="currency-option" id="currency-usd-option">
+                                    <input type="radio" id="currency-usd" name="currency" value="USD" checked>
+                                    <div class="currency-label">
+                                        <span class="currency-flag usd">$</span>
+                                        USD (Dólar Americano)
+                                    </div>
+                                </div>
+                                <div class="currency-option" id="currency-kz-option">
+                                    <input type="radio" id="currency-kz" name="currency" value="KZ">
+                                    <div class="currency-label">
+                                        <span class="currency-flag kz">Kz</span>
+                                        Kz (Kwanza Angolano)
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <input type="number" id="unit-price" min="0" step="0.01" required placeholder="0.00">
+                            
+                            <div class="conversion-info" id="conversion-info">
+                                <span id="conversion-text"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group form-row">
+                            <label for="notes">Observações <i class="fas fa-sticky-note"></i></label>
+                            <textarea id="notes" rows="3" placeholder="Detalhes adicionais sobre este gasto..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">Cancelar</button>
+                <button class="btn btn-success" id="modal-save">Salvar Gasto</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DADOS ATUALIZADOS conforme fornecido:
+        // 1. Segurança Cibernética: quantidade 12, 300.000 Kz cada
+        // 2. Hospedagem e domínio: 600,60 euros → converter para Kz (vamos usar taxa EUR→Kz)
+        // 3. Mail Store: 280 USD anual
+        
+        // Vamos adicionar uma taxa EUR→Kz também
+        let exchangeRateEUR = 985; // Taxa EUR → Kz (estimado)
+        
+        // Dados iniciais atualizados
+        let expenses = [
+            {
+                id: 1,
+                category: "Segurança Cibernética",
+                service: "Cyber segurança",
+                provider: "SysAdmin",
+                quantity: 12, // Quantidade corrigida
+                unitPrice: 300000, // 300.000 Kz
+                currency: "KZ",
+                periodicity: "Anual",
+                notes: ""
+            },
+            {
+                id: 2,
+                category: "Domínio | Hospedagem | Suporte",
+                service: "Hospedagem e domínio",
+                provider: "Dominios.pt",
+                quantity: 1,
+                unitPrice: 600.60, // 600,60 euros
+                currency: "EUR", // Adicionamos EUR como moeda
+                periodicity: "Anual",
+                notes: ""
+            },
+            {
+                id: 3,
+                category: "Email Corporativo",
+                service: "Mail Store",
+                provider: "SysAdmin",
+                quantity: 1,
+                unitPrice: 280, // 280 USD
+                currency: "USD",
+                periodicity: "Anual",
+                notes: ""
+            }
+        ];
+
+        // Taxa de câmbio USD → Kz
+        let exchangeRate = 917;
+        let editingId = null; // Para controlar edição
+
+        // Função para formatar moeda
+        function formatCurrencyUSD(amount) {
+            return '$ ' + amount.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        
+        function formatCurrencyKZ(amount) {
+            return amount.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Kz';
+        }
+        
+        function formatCurrencyEUR(amount) {
+            return '€ ' + amount.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Converter entre moedas
+        function convertCurrency(amount, fromCurrency, toCurrency) {
+            if (fromCurrency === toCurrency) return amount;
+            
+            // Primeiro converter tudo para KZ
+            let amountInKZ = amount;
+            
+            if (fromCurrency === "USD") {
+                amountInKZ = amount * exchangeRate;
+            } else if (fromCurrency === "EUR") {
+                // Para EUR, vamos converter EUR→USD primeiro, depois USD→KZ
+                // Ou podemos usar uma taxa direta EUR→KZ
+                // Vamos usar: 1 EUR = 1.07 USD (estimado), depois USD→KZ
+                amountInKZ = amount * 1.07 * exchangeRate;
+            }
+            // Se fromCurrency já for KZ, amountInKZ permanece o mesmo
+            
+            // Converter de KZ para moeda destino
+            if (toCurrency === "USD") {
+                return amountInKZ / exchangeRate;
+            } else if (toCurrency === "KZ") {
+                return amountInKZ;
+            } else if (toCurrency === "EUR") {
+                // Converter KZ→USD primeiro, depois USD→EUR
+                return (amountInKZ / exchangeRate) / 1.07;
+            }
+            
+            return amount;
+        }
+
+        // Calcular totais de uma despesa
+        function calculateExpenseTotals(expense) {
+            const totalUSD = convertCurrency(expense.unitPrice * expense.quantity, expense.currency, "USD");
+            const totalKZ = convertCurrency(expense.unitPrice * expense.quantity, expense.currency, "KZ");
+            
+            return {
+                totalUSD,
+                totalKZ
+            };
+        }
+
+        // Atualizar totais gerais
+        function updateTotals() {
+            let totalUSD = 0;
+            let totalKZ = 0;
+            let categories = new Set();
+            
+            expenses.forEach(expense => {
+                const totals = calculateExpenseTotals(expense);
+                totalUSD += totals.totalUSD;
+                totalKZ += totals.totalKZ;
+                categories.add(expense.category);
+            });
+            
+            // Atualizar display
+            document.getElementById('total-budget-usd').textContent = formatCurrencyUSD(totalUSD);
+            document.getElementById('total-budget-kz').textContent = formatCurrencyKZ(totalKZ);
+            document.getElementById('total-categories').textContent = `${categories.size} categorias`;
+            
+            return { totalUSD, totalKZ };
+        }
+
+        // Atualizar informação de conversão no modal
+        function updateConversionInfo() {
+            const unitPrice = parseFloat(document.getElementById('unit-price').value) || 0;
+            const currency = document.querySelector('input[name="currency"]:checked').value;
+            const conversionInfo = document.getElementById('conversion-info');
+            const conversionText = document.getElementById('conversion-text');
+            
+            if (unitPrice > 0) {
+                if (currency === "USD") {
+                    const kzValue = unitPrice * exchangeRate;
+                    conversionText.textContent = `${formatCurrencyUSD(unitPrice)} = ${formatCurrencyKZ(kzValue)} (taxa: ${exchangeRate} Kz/$)`;
+                } else {
+                    // Para KZ, mostrar valor em USD
+                    const usdValue = unitPrice / exchangeRate;
+                    conversionText.textContent = `${formatCurrencyKZ(unitPrice)} = ${formatCurrencyUSD(usdValue)} (taxa: ${exchangeRate} Kz/$)`;
+                }
+                
+                conversionInfo.classList.add('show');
+            } else {
+                conversionInfo.classList.remove('show');
+            }
+        }
+
+        // Renderizar tabela
+        function renderTable() {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+            
+            expenses.forEach(expense => {
+                const totals = calculateExpenseTotals(expense);
+                const row = document.createElement('tr');
+                
+                // Formatar preço unitário com moeda
+                let unitPriceFormatted;
+                if (expense.currency === "USD") {
+                    unitPriceFormatted = formatCurrencyUSD(expense.unitPrice);
+                } else if (expense.currency === "EUR") {
+                    unitPriceFormatted = formatCurrencyEUR(expense.unitPrice);
+                } else {
+                    unitPriceFormatted = formatCurrencyKZ(expense.unitPrice);
+                }
+                
+                row.innerHTML = `
+                    <td><span class="category-tag">${expense.category}</span></td>
+                    <td><strong>${expense.service}</strong></td>
+                    <td>${expense.provider}</td>
+                    <td>${expense.quantity}</td>
+                    <td class="currency ${expense.currency.toLowerCase()}">${unitPriceFormatted}</td>
+                    <td class="currency usd">${formatCurrencyUSD(totals.totalUSD)}</td>
+                    <td class="currency kz">${formatCurrencyKZ(totals.totalKZ)}</td>
+                    <td><span class="periodicity ${expense.periodicity.toLowerCase()}">${expense.periodicity}</span></td>
+                    <td>
+                        <div class="actions-cell">
+                            <button class="action-btn edit" onclick="editExpense(${expense.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteExpense(${expense.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            updateTotals();
+        }
+
+        // Funções CRUD
+        function openModal(expense = null) {
+            const modal = document.getElementById('expense-modal');
+            const title = document.getElementById('modal-title');
+            const form = document.getElementById('expense-form');
+            
+            if (expense) {
+                title.textContent = 'Editar Gasto';
+                editingId = expense.id;
+                
+                // Preencher formulário
+                document.getElementById('category').value = expense.category;
+                document.getElementById('service').value = expense.service;
+                document.getElementById('provider').value = expense.provider;
+                document.getElementById('quantity').value = expense.quantity;
+                document.getElementById('unit-price').value = expense.unitPrice;
+                document.getElementById('periodicity').value = expense.periodicity;
+                document.getElementById('notes').value = expense.notes || '';
+                
+                // Selecionar moeda correta
+                let currencyRadio;
+                if (expense.currency === "USD") {
+                    currencyRadio = document.getElementById('currency-usd');
+                } else if (expense.currency === "EUR") {
+                    // Se for EUR, vamos usar USD pois não temos opção EUR no modal
+                    currencyRadio = document.getElementById('currency-usd');
+                    // Vamos converter o valor para USD para exibir
+                    document.getElementById('unit-price').value = convertCurrency(expense.unitPrice, "EUR", "USD");
+                } else {
+                    currencyRadio = document.getElementById('currency-kz');
+                }
+                currencyRadio.checked = true;
+                
+                // Atualizar visual das opções de moeda
+                updateCurrencyOptions();
+                
+                // Atualizar informação de conversão
+                updateConversionInfo();
+            } else {
+                title.textContent = 'Adicionar Novo Gasto';
+                editingId = null;
+                form.reset();
+                
+                // Resetar para USD como padrão
+                document.getElementById('currency-usd').checked = true;
+                updateCurrencyOptions();
+            }
+            
+            modal.style.display = 'flex';
+            document.getElementById('unit-price').focus();
+        }
+
+        // Atualizar visual das opções de moeda
+        function updateCurrencyOptions() {
+            const usdOption = document.getElementById('currency-usd-option');
+            const kzOption = document.getElementById('currency-kz-option');
+            
+            if (document.getElementById('currency-usd').checked) {
+                usdOption.classList.add('selected');
+                kzOption.classList.remove('selected');
+            } else {
+                kzOption.classList.add('selected');
+                usdOption.classList.remove('selected');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('expense-modal').style.display = 'none';
+            editingId = null;
+        }
+
+        function saveExpense() {
+            const form = document.getElementById('expense-form');
+            
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const expense = {
+                id: editingId || Date.now(), // Usar timestamp como ID se for novo
+                category: document.getElementById('category').value,
+                service: document.getElementById('service').value,
+                provider: document.getElementById('provider').value,
+                quantity: parseInt(document.getElementById('quantity').value),
+                unitPrice: parseFloat(document.getElementById('unit-price').value),
+                currency: document.querySelector('input[name="currency"]:checked').value,
+                periodicity: document.getElementById('periodicity').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            if (editingId) {
+                // Atualizar despesa existente
+                const index = expenses.findIndex(e => e.id === editingId);
+                if (index !== -1) {
+                    expenses[index] = expense;
+                }
+            } else {
+                // Adicionar nova despesa
+                expenses.push(expense);
+            }
+            
+            renderTable();
+            closeModal();
+            
+            // Mostrar mensagem de sucesso
+            alert(`Gasto ${editingId ? 'atualizado' : 'adicionado'} com sucesso!`);
+        }
+
+        function editExpense(id) {
+            const expense = expenses.find(e => e.id === id);
+            if (expense) {
+                openModal(expense);
+            }
+        }
+
+        function deleteExpense(id) {
+            if (confirm('Tem certeza que deseja excluir este gasto?')) {
+                expenses = expenses.filter(e => e.id !== id);
+                renderTable();
+                alert('Gasto excluído com sucesso!');
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Renderizar tabela inicial
+            renderTable();
+            
+            // Configurar taxa de câmbio
+            const exchangeRateInput = document.getElementById('exchange-rate-input');
+            exchangeRateInput.value = exchangeRate;
+            
+            exchangeRateInput.addEventListener('change', function() {
+                exchangeRate = parseFloat(this.value) || 917;
+                renderTable();
+                updateConversionInfo();
+            });
+            
+            // Configurar opções de moeda no modal
+            document.getElementById('currency-usd-option').addEventListener('click', function() {
+                document.getElementById('currency-usd').checked = true;
+                updateCurrencyOptions();
+                updateConversionInfo();
+            });
+            
+            document.getElementById('currency-kz-option').addEventListener('click', function() {
+                document.getElementById('currency-kz').checked = true;
+                updateCurrencyOptions();
+                updateConversionInfo();
+            });
+            
+            // Atualizar conversão quando o preço unitário mudar
+            document.getElementById('unit-price').addEventListener('input', updateConversionInfo);
+            
+            // Configurar botões do modal
+            document.getElementById('add-expense-btn').addEventListener('click', () => openModal());
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('modal-cancel').addEventListener('click', closeModal);
+            document.getElementById('modal-save').addEventListener('click', saveExpense);
+            
+            // Fechar modal ao clicar fora
+            document.getElementById('expense-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+            
+            // Configurar botão de imprimir
+            document.getElementById('print-btn').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Permitir salvar com Enter no formulário
+            document.getElementById('expense-form').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    saveExpense();
+                }
+            });
+            
+            // Atualizar visual das opções de moeda inicialmente
+            updateCurrencyOptions();
+        });
+    </script>
+</body>
+</html>
